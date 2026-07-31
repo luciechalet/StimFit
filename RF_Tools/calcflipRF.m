@@ -49,4 +49,11 @@ M = pulse_sim(M,z,RF,Gbg);
 RF.RF = 1e4*RF.RF;
 
 %   Compute tip angle
-RF.alpha = 1e4 * real(acos(M(3,:)));
+%   M_z can exceed unity by a few eps through rounding in pulse_sim, which
+%   makes acos complex and breaks bounded lsqnonlin downstream.
+Mz = M(3,:);
+if any(abs(Mz) > 1 + 1e-9)
+    warning('calcflipRF:MzOutOfRange', ...
+        'M_z exceeds unity by %.3g - check pulse_sim inputs.', max(abs(Mz))-1);
+end
+RF.alpha = 1e4 * acos(min(1,max(-1,Mz)));
