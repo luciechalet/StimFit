@@ -49,4 +49,4 @@ M = pulse_sim(M,z,RF,Gbg);
 RF.RF = 1e4*RF.RF;
 
 %   Compute tip angle
-RF.alpha = 1e4 * acos(M(3,:));
+RF.alpha = 1e4 * real(acos(M(3,:)));
