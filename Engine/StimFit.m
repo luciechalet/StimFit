@@ -40,7 +40,7 @@ end
 
 %   Read RF waveform and compute the tip angle distribution
 %   Check if RF pulse information is needed
-if strcmpi(opt.mode(1),'s')
+if strcmpi(opt.mode(1),'s') && (isempty(opt.RFe.alpha) || isempty(opt.RFr.alpha))
     opt.RFe = getRF(opt.RFe,opt.Nrf,opt.Dz,opt.Nz,'Select RF waveform (excitation)');
     opt.RFr = getRF(opt.RFr,opt.Nrf,opt.Dz,opt.Nz,'Select RF waveform (refocusing)');
 end
